@@ -42,9 +42,9 @@ const TASKS = [
   { id: 'nakao', due: '2027-01-11', text: '中尾平（已訂・Booking）：1/11 前可免費取消、1/9 前不需付款；告知約 19:00 後才到', tag: '住宿' },
   { id: 'kamioka', due: '2027-01-10', text: '神岡 1/18 晚餐：電話確認營業並訂位（首選 もりのや 0578-82-1174；燒肉 けや木 0578-82-0618）', tag: '餐廳' },
   { id: 'lodge', due: '2027-01-14', text: '瀨戶 Lodge（已訂）：免費取消期限 1/14 下午3:00，之後不退款', tag: '住宿' },
-  { id: 'idp', due: '2026-12-31', text: '申請國際駕照／日文譯本', tag: '自駕' },
-  { id: 'rental', due: '2026-11-30', text: '租車下訂，並把租車公司、預約編號填進網站（src/data.js 的 RENTAL）', tag: '自駕' },
-  { id: 'car', due: '2026-12-31', text: '租車：確認雪胎、加租雪鏈、冬季保險', tag: '自駕' },
+  { id: 'idp', due: '2026-12-31', text: '每位駕駛申請台灣駕照日文譯本（監理站辦理；日本不承認台灣核發的國際駕照）', tag: '自駕' },
+  { id: 'rental', due: '2026-11-30', text: '租車已訂：日產租車 SERENA e-POWER＋全面支援計劃', tag: '自駕', done: true },
+  { id: 'car', due: '2027-01-13', text: '取車時確認：雪胎已裝、雪鏈、全面支援計劃與所有駕駛都寫在合約上', tag: '自駕' },
   { id: 'crab', due: '2027-01-10', text: '金澤 1/17 蟹料理晚餐訂位（確認整隻蟹／時價／服務費）', tag: '餐廳' },
   { id: 'model', due: '2027-01-10', text: '郡上八幡食品模型體驗電話預約 0575-65-3378', tag: '體驗' },
   { id: 'shiroyama', due: '2027-01-12', text: '電洽白川鄉觀光協會：城山展望台冬季是否開放 05769-6-1013', tag: '確認' },
@@ -128,6 +128,8 @@ const VIEWS = {
         <div class="kv"><span>免費取消</span><b>${RENTAL.cancel}</b></div>
         <div class="muted" style="margin-top:6px">取車時當場確認：</div>
         <div class="checks">${RENTAL.checks.map((c) => `<span class="badge">☐ ${c}</span>`).join('')}</div>
+        ${RENTAL.insurance ? `<div class="muted" style="margin-top:8px">🛡 ${RENTAL.insurance}</div>` : ''}
+        ${RENTAL.sos ? `<div class="muted" style="margin-top:8px">🚨 出事時的電話（24 小時）：</div>${RENTAL.sos.map(([n, l]) => `<a class="kv" href="tel:${n}"><span>${n}</span><b>${l}</b></a>`).join('')}` : ''}
       </div>
       <h3>🏨 住宿</h3>
       <p class="lead">固定兩處連住兩晚，減少搬運行李；最後一晚住瀨戶（近吉卜力公園）。</p>
