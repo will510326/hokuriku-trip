@@ -107,7 +107,7 @@ const VIEWS = {
       <h3>路線</h3>
       <div class="chain">${chain.map((k, i) => `<button class="chip" data-place="${k}">${PLACES[k].name}</button>${i < chain.length - 1 ? '<i>→</i>' : ''}`).join('')}</div>
       <h3>航班</h3>
-      <div class="card row"><span class="ico">🛬</span><div>${TRIP.flights.in}<small>入境領行李約 1~1.5 小時，約 14:00 機場取車</small></div></div>
+      <div class="card row"><span class="ico">🛬</span><div>${TRIP.flights.in}<small>入境領行李約 1~1.5 小時；租車預約 13:00，實際約 14:00 取車</small></div></div>
       <div class="card row"><span class="ico">🛫</span><div>${TRIP.flights.out}<small>16:00 離開吉卜力，18:15 前到航廈報到</small></div></div>
       <h3>每日一覽</h3>
       ${DAYS.map(dayCard).join('')}
