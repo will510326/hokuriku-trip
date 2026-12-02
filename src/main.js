@@ -1,4 +1,4 @@
-import { TRIP, PLACES, STAYS, STAY_NOTE, RENTAL, DAYS, BUDGET, RISKS, SNOW_STATS, DRIVING_RULES, FOOD, LINKS, EMERGENCY } from './data.js';
+import { TRIP, PLACES, STAYS, STAY_NOTE, RENTAL, DAYS, BUDGET, RISKS, SNOW_STATS, DRIVING_RULES, FOOD, LINKS, EMERGENCY, PACKING, PACKING_TIP } from './data.js';
 import { createWorld, DAY_COLORS } from './scene.js';
 import { TRIPS, currentTrip, tripStatus, fmtRange } from './trips.js';
 import { createLedger, CATS } from './ledger.js';
@@ -58,6 +58,14 @@ const doneSet = new Set(JSON.parse(localStorage.getItem(TASK_KEY) || '[]'));
 TASKS.forEach((t) => t.done && doneSet.add(t.id)); // 已確定完成的任務
 const ledger = createLedger(ACTIVE.id, TRIP.rate);
 const saveTasks = () => { localStorage.setItem(TASK_KEY, JSON.stringify([...doneSet])); renderStatus(); };
+// 打包清單：{ done: [id...], custom: [{ id, text }] }
+const PACK_KEY = `trip-pack:${ACTIVE.id}`;
+let pack;
+try { pack = JSON.parse(localStorage.getItem(PACK_KEY)); } catch { pack = null; }
+if (!pack || !Array.isArray(pack.done) || !Array.isArray(pack.custom)) pack = { done: [], custom: [] };
+const savePack = () => localStorage.setItem(PACK_KEY, JSON.stringify(pack));
+const taskTabs = (on) => `<div class="seg"><button data-tab="tasks" class="${on === 'tasks' ? 'on' : ''}">✅ 行前任務</button><button data-tab="pack" class="${on === 'pack' ? 'on' : ''}">🧳 打包清單</button></div>`;
+function bindTabs() { panel.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => (b.dataset.tab === 'pack' ? VIEWS.packing() : VIEWS.tasks()))); }
 
 // ---------- 3D 世界 ----------
 const world = createWorld($('#world'), { onPick: (key) => openPlace(key) });
@@ -284,6 +292,7 @@ const VIEWS = {
   tasks() {
     const sorted = [...TASKS].sort((a, b) => a.due.localeCompare(b.due));
     show('tasks', `
+      ${taskTabs('tasks')}
       <p class="lead">勾選會存在這台裝置的瀏覽器裡。</p>
       ${sorted.map((t) => { const d = daysUntil(t.due); return `
         <label class="card task ${doneSet.has(t.id) ? 'done' : ''}">
@@ -296,6 +305,47 @@ const VIEWS = {
       cb.checked ? doneSet.add(cb.dataset.task) : doneSet.delete(cb.dataset.task);
       saveTasks(); VIEWS.tasks();
     }));
+    bindTabs();
+  },
+  packing() {
+    const done = new Set(pack.done);
+    const groups = [...PACKING, ...(pack.custom.length ? [{ group: '我自己加的', items: pack.custom.map((c) => [c.id, c.text, true]) }] : [])];
+    const all = groups.flatMap((g) => g.items.map(([id]) => id));
+    const n = all.filter((id) => done.has(id)).length;
+    const row = ([id, text, mine]) => `
+      <label class="card task ${done.has(id) ? 'done' : ''}">
+        <input type="checkbox" data-pack="${id}" ${done.has(id) ? 'checked' : ''}>
+        <div><div>${mine ? esc(text) : text}</div></div>
+        ${mine ? `<button class="ldel" data-pdel="${id}" aria-label="刪除">✕</button>` : ''}
+      </label>`;
+    show('tasks:pack', `
+      ${taskTabs('pack')}
+      <p class="lead">每個人在自己手機勾選；已打包 <b>${n}/${all.length}</b>。</p>
+      <div class="note">🧥 ${PACKING_TIP}</div>
+      ${groups.map((g) => `<h3>${g.group}</h3>${g.items.map(row).join('')}`).join('')}
+      <form class="lrow pack-add"><input id="padd" placeholder="自己加項目，例如：隱形眼鏡" maxlength="60"><button class="lbtn primary">加入</button></form>
+      <button class="lbtn" id="preset" style="margin-top:8px;width:100%">全部取消勾選</button>
+    `, '打包清單');
+    panel.querySelectorAll('[data-pack]').forEach((cb) => (cb.onchange = () => {
+      const id = cb.dataset.pack;
+      pack.done = cb.checked ? [...new Set([...pack.done, id])] : pack.done.filter((x) => x !== id);
+      savePack(); VIEWS.packing();
+    }));
+    panel.querySelectorAll('[data-pdel]').forEach((b) => (b.onclick = (e) => {
+      e.preventDefault();
+      const id = b.dataset.pdel;
+      pack.custom = pack.custom.filter((c) => c.id !== id); pack.done = pack.done.filter((x) => x !== id);
+      savePack(); VIEWS.packing();
+    }));
+    $('.pack-add', panel).onsubmit = (e) => {
+      e.preventDefault();
+      const t = $('#padd', panel).value.trim();
+      if (!t) return;
+      pack.custom.push({ id: 'c' + Date.now().toString(36), text: t });
+      savePack(); VIEWS.packing();
+    };
+    $('#preset', panel).onclick = () => { if (confirm('把打包清單全部取消勾選？自己加的項目會保留。')) { pack.done = []; savePack(); VIEWS.packing(); } };
+    bindTabs();
   },
 };
 

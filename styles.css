@@ -257,3 +257,11 @@ details p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; }
 #world[data-time=night] .map-label .meta { color: #b8b0c8; }
 #world[data-time=night] .map-label.active { border-color: var(--brand); }
 .card > .kv { display: flex; justify-content: space-between; padding: 4px 0; }
+
+/* 任務／打包分頁 */
+.seg { display: flex; gap: 4px; background: #f5ece3; border-radius: 12px; padding: 4px; margin-bottom: 10px; }
+.seg button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 9px 6px; font-weight: 700; font-size: 13.5px; color: #7a6a5e; min-height: 40px; }
+.seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.task .ldel { margin-left: auto; }
+.pack-add { grid-template-columns: 1fr auto; margin-top: 12px; }
+.pack-add input { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; min-width: 0; }
