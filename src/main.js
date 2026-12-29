@@ -36,7 +36,7 @@ function todayCard(n) {
 const TASKS = [
   { id: 'ghibli', due: '2026-11-10', text: '吉卜力 1/20 Standard 平日票（已在 Klook 購買）', tag: '票券', done: true },
   { id: 'onestay', due: '2026-12-14', text: '名古屋 OneStay（已訂）：免費取消期限 12/14 下午3:00', tag: '住宿' },
-  { id: 'sakura', due: '2026-12-30', text: '高山櫻庵：免費取消期限', tag: '住宿' },
+  { id: 'sakura', due: '2026-12-30', text: '高山櫻庵（已訂）：免費取消期限 12/30 前', tag: '住宿' },
   { id: 'kanazawa', due: '2027-01-11', text: '金澤 Airbnb（已訂）：免費取消期限 1/11 下午4:00', tag: '住宿' },
   { id: 'okada', due: '2027-01-14', text: '岡田旅館已取消（Day 6 改住中尾平）', tag: '住宿', done: true },
   { id: 'nakao2', due: '2027-01-09', text: '中尾平（已訂・Booking）：1/11 前可免費取消、1/9 前不需付款；傳訊告知 16:00–16:30 到，並問能否加訂晚餐、房內能否吃外食', tag: '住宿' },

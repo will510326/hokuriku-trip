@@ -30,7 +30,7 @@ export const STAYS = [
   { days: 'Day 1', date: '1/13', nights: 1, place: 'nagoya', name: 'OneStay一宿（一棟透天／2衛浴）', price: 'NT$7,182.54（1晚・4人）',
     booked: '已訂（Airbnb・2026/11/03 確認）', checkin: '入住 15:00 後／退房 11:00 前',
     note: '12/14 下午3:00前可免費取消；1/6 下午3:00前取消可部分退款｜地鐵中村日赤站步行約2分，免費停車', url: 'https://www.airbnb.com.tw/rooms/1528779773337804943?check_in=2027-01-13&check_out=2027-01-14&adults=4' },
-  { days: 'Day 2–3', date: '1/14–1/16', nights: 2, place: 'takayama', name: '高山櫻庵', price: 'NT$15,186（2房2晚）',
+  { days: 'Day 2–3', date: '1/14–1/16', nights: 2, place: 'takayama', name: '高山櫻庵', price: 'NT$15,186（2房2晚・10/11 查詢價）', booked: '已訂',
     note: '和風小型雙人房・12/30前可免費取消｜Trip.com｜近高山站／濃飛巴士站', url: 'https://tw.trip.com/hotels/detail/?cityId=3666&hotelId=704486&adult=4&crn=2&curr=TWD&locale=zh-TW' },
   { days: 'Day 4–5', date: '1/16–1/18', nights: 2, place: 'kanazawa', name: '百年古民家（兼六園步行5分）', price: 'NT$11,221.49（2晚・4人）',
     booked: '已訂（Airbnb・2026/11/03 確認）', checkin: '入住 16:00 後／退房 11:00 前',
@@ -53,7 +53,7 @@ export const RENTAL = {
   checks: ['雪胎已裝上', '有雪鏈就加租＋請櫃台教裝法', '全面支援計劃寫在合約上', '所有會開車的人都登記為駕駛', '台灣駕照正本＋日文譯本＋護照（不需國際駕照）', 'ETC 卡、行車記錄器', '主駕駛本人的信用卡'],
 };
 
-export const STAY_NOTE = '名古屋、金澤、瀨戶三間 Airbnb 已於 11/3 確認訂房（金額為 Airbnb 訂單總費用）；高山櫻庵價格為 10/11 查詢。Day 6 已從岡田旅館改住中尾平（Booking 已訂；岡田旅館已取消）。注意各自的免費取消期限。';
+export const STAY_NOTE = '名古屋、金澤、瀨戶三間 Airbnb 已於 11/3 確認訂房（金額為 Airbnb 訂單總費用）；高山櫻庵已訂，價格仍是 10/11 查詢價，實付金額以訂單為準。Day 6 已從岡田旅館改住中尾平（Booking 已訂；岡田旅館已取消）。注意各自的免費取消期限。';
 
 // m = 'drive' | 'walk'
 const r = (from, to, m, t) => ({ from, to, m, t });
